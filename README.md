@@ -1,78 +1,74 @@
-# Aether — Flask Authentication Starter
+# Aether — Flask + Supabase Authentication
 
-A polished, responsive authentication starter built with Flask, Jinja templates, SQLite, and Werkzeug password hashing.
+A polished Flask authentication starter using **Supabase Auth** for account registration, email confirmation, password hashing, sign-in and token management. The app is structured for deployment on Vercel.
 
 ## Features
 
-- User registration with input validation and duplicate-email handling
-- Secure password hashing (Werkzeug; no plain-text passwords)
-- Login and server-side session checks
+- Responsive Aether landing, registration, login and dashboard pages
+- Supabase Auth handles user accounts and secure password hashing
+- Username stored as Supabase user metadata
+- Email confirmation supported (controlled by your Supabase Auth settings)
+- Server-validated access tokens and refresh-token rotation
+- HttpOnly, SameSite cookies for auth tokens
+- CSRF protection on forms
 - Protected dashboard and POST-only logout
-- CSRF protection on forms with Flask-WTF
-- Responsive dark UI, flash messages, and password visibility toggle
-- SQLite database created automatically on startup
+- Vercel-compatible static assets in `public/static/`
 
-## Requirements
+## 1. Create a Supabase project
 
-- Python 3.10+
+1. Create a project at https://supabase.com/dashboard.
+2. Open **Project Settings → API** (or the project's Connect panel).
+3. Copy the **Project URL** and **Publishable key**. The legacy `anon` key is also accepted by this app.
+4. In **Authentication → URL Configuration**, set your Site URL to your deployed Vercel URL after deployment. Add your local and production URLs to the allowed redirect URLs if you later add email-link callbacks.
+5. Decide whether to require email confirmation in **Authentication → Providers → Email**. With confirmation enabled, users are asked to confirm before signing in.
 
-## Run locally
+No SQL table is required: Supabase Auth stores the user identity in `auth.users`, and the username is stored in user metadata. Do not use a Supabase `service_role` / secret key in this app.
+
+## 2. Run locally
 
 ```bash
-# Create and activate a virtual environment
 python -m venv .venv
-# macOS / Linux
-source .venv/bin/activate
-# Windows PowerShell: .venv\Scripts\Activate.ps1
-
-# Install dependencies
+source .venv/bin/activate  # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
+cp .env.example .env
+```
 
-# Set a secret key (recommended)
-# macOS / Linux:
-export SECRET_KEY="$(python -c 'import secrets; print(secrets.token_hex(32))')"
-# Windows PowerShell:
-# $env:SECRET_KEY = python -c "import secrets; print(secrets.token_hex(32))"
+Edit `.env` and set `SECRET_KEY`, `SUPABASE_URL`, and `SUPABASE_PUBLISHABLE_KEY`. Generate a secret with:
 
-# Start the app
+```bash
+python -c "import secrets; print(secrets.token_urlsafe(48))"
+```
+
+Then run:
+
+```bash
 python app.py
 ```
 
-Open http://127.0.0.1:5000.
+Open http://127.0.0.1:5000. `COOKIE_SECURE=false` is for local HTTP only.
 
-## Routes
+## 3. Deploy to Vercel
 
-| Method | Route | Purpose |
-| --- | --- | --- |
-| GET | `/` | Landing page |
-| GET, POST | `/register` | Create an account |
-| GET, POST | `/login` | Sign in |
-| GET | `/dashboard` | Protected user dashboard |
-| POST | `/logout` | End the current session |
+1. Push this project to GitHub.
+2. In Vercel, import the repository. Vercel detects the Flask app from the root `app.py`.
+3. Add these Environment Variables for **Production** (and Preview if needed):
+   - `SECRET_KEY` — a long random value generated with the command above
+   - `SUPABASE_URL` — your Supabase project URL
+   - `SUPABASE_PUBLISHABLE_KEY` — your Supabase publishable key (or `SUPABASE_ANON_KEY` for the legacy anon key)
+   - `COOKIE_SECURE` — `true`
+4. Deploy. No custom build or start command is needed for Vercel's Flask integration.
+5. In Supabase Auth URL Configuration, set the Site URL to your Vercel production URL.
 
-## Project structure
-
-```text
-.
-├── app.py
-├── requirements.txt
-├── database.db          # created locally; ignored by Git
-├── templates/
-│   ├── base.html
-│   ├── index.html
-│   ├── login.html
-│   ├── register.html
-│   └── dashboard.html
-└── static/
-    ├── main.js
-    └── style.css
-```
+Static assets are in `public/static/`; Vercel serves them from `/static/...`. Flask's built-in static handler is disabled.
 
 ## Security notes
 
-- Passwords are stored as salted hashes using Werkzeug.
-- SQL statements use parameter placeholders.
-- Flask-WTF protects POST forms against CSRF.
-- Session cookies are HTTP-only and use `SameSite=Lax`.
-- Set a long, random `SECRET_KEY` in the environment before deployment. Never commit secrets or your local database.
-- This is a learning project, not a fully hardened production identity service. Add HTTPS, rate limiting, password reset, email verification, and deployment-specific configuration before exposing it publicly.
+- Never commit `.env`, access tokens, passwords, or Supabase secret/service-role keys.
+- The publishable key is designed to be used in client-facing applications; it is not an admin key.
+- Supabase Auth, not this Flask app, hashes and verifies account passwords.
+- Auth tokens are stored in HttpOnly cookies. Flask's signed session cookie is not used to store bearer tokens.
+- For a larger production application, consider a dedicated server-side session store, rate limiting, monitoring and a custom domain.
+
+## Tech stack
+
+Python · Flask · Supabase Auth · Flask-WTF · Jinja2 · HTML · CSS · JavaScript · Vercel
