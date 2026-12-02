@@ -145,13 +145,6 @@ def login_required(view):
     return wrapped
 
 
-@app.route("/static/<path:filename>")
-def local_static(filename):
-    """Serve Vercel public assets during local Flask development too."""
-    if os.environ.get("VERCEL"):
-        return "Not found", 404
-    return send_from_directory(os.path.join(os.path.dirname(__file__), "public", "static"), filename)
-
 
 @app.route("/")
 def home():
