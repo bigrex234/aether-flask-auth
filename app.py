@@ -9,7 +9,11 @@ from supabase import create_client
 
 load_dotenv()
 
-app = Flask(__name__, static_folder=None)
+app = Flask(
+    __name__,
+    static_folder="public/static",
+    static_url_path="/static"
+)
 secret_key = os.environ.get("SECRET_KEY")
 if not secret_key:
     # Fail closed in production instead of silently using a public default.
