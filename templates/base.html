@@ -17,7 +17,7 @@
   <header class="topbar">
     <a class="brand" href="{{ url_for('home') }}"><span class="brand-mark">a</span><span>AETHER<span class="brand-dot">.</span></span></a>
     <nav class="nav-links" aria-label="Main navigation">
-      {% if session.get('user_id') %}
+      {% if g.current_user %}
         <a href="{{ url_for('dashboard') }}" class="nav-link">Dashboard</a>
         <form method="POST" action="{{ url_for('logout') }}" class="nav-logout"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="nav-logout-btn" type="submit">Sign out <span>↗</span></button></form>
       {% else %}
