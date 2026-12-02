@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090d19">
+  <meta name="description" content="A clean, secure Flask authentication starter.">
+  <title>{% block title %}Aether — Your space, secured{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  {% block head %}{% endblock %}
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="topbar">
+    <a class="brand" href="{{ url_for('home') }}"><span class="brand-mark">a</span><span>AETHER<span class="brand-dot">.</span></span></a>
+    <nav class="nav-links" aria-label="Main navigation">
+      {% if session.get('user_id') %}
+        <a href="{{ url_for('dashboard') }}" class="nav-link">Dashboard</a>
+        <form method="POST" action="{{ url_for('logout') }}" class="nav-logout"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="nav-logout-btn" type="submit">Sign out <span>↗</span></button></form>
+      {% else %}
+        <a href="{{ url_for('login') }}" class="nav-link">Sign in</a>
+        <a href="{{ url_for('register') }}" class="nav-cta">Get started <span>↗</span></a>
+      {% endif %}
+    </nav>
+  </header>
+
+  <div class="flash-stack" aria-live="polite">
+    {% for category, message in get_flashed_messages(with_categories=true) %}
+      <div class="flash flash-{{ category }}"><span class="flash-icon">{% if category == 'success' %}✓{% elif category == 'error' %}×{% else %}i{% endif %}</span>{{ message }}</div>
+    {% endfor %}
+  </div>
+
+  <main class="page-shell">{% block content %}{% endblock %}</main>
+  <footer class="site-footer"><span>© 2026 Aether Auth</span><span>Built with Flask <i></i> Made to keep things simple</span></footer>
+  <script src="{{ url_for('static', filename='main.js') }}" defer></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

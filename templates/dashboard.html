@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block title %}Your dashboard — Aether{% endblock %}
+{% block content %}
+<section class="dashboard-wrap"><div class="dashboard-heading"><div><div class="eyebrow"><span class="eyebrow-pulse"></span> YOUR PERSONAL SPACE</div><h1>Welcome in, <span>{{ username }}.</span></h1><p class="hero-lede">You're signed in and all set. This is your little corner of Aether.</p></div><div class="dashboard-badge"><span class="status-dot"></span> SESSION ACTIVE</div></div>
+  <div class="dashboard-grid"><article class="dashboard-card welcome-card"><div class="dash-symbol">✳</div><div class="card-overline">ACCOUNT STATUS</div><h2>You're all set.</h2><p>Your account is active. The authentication flow is working and your session is protected.</p><div class="card-foot">SIGNED IN <span>✓</span></div></article><article class="dashboard-card detail-card"><div class="card-overline">A QUICK NOTE</div><h3>Keep building.</h3><p>This is a starter dashboard. Make it yours by adding profile details, settings, and the features your project needs.</p><a href="https://flask.palletsprojects.com/" target="_blank" rel="noreferrer">Explore Flask docs ↗</a></article></div>
+  <form method="POST" action="{{ url_for('logout') }}" class="dashboard-logout"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="button button-ghost" type="submit">Sign out of your account <span>↗</span></button></form>
+</section>
+{% endblock %}

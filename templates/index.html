@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Aether — A calmer way to sign in{% endblock %}
+{% block content %}
+<section class="hero-grid">
+  <div class="hero-copy">
+    <div class="eyebrow"><span class="eyebrow-pulse"></span> YOUR DIGITAL SPACE, REIMAGINED</div>
+    <h1>Everything starts<br>with <span>you.</span></h1>
+    <p class="hero-lede">A simple, secure place to get things moving. Create your account, sign in, and make this space yours.</p>
+    <div class="hero-actions"><a class="button button-primary" href="{{ url_for('register') }}">Create your account <span>↗</span></a><a class="text-action" href="{{ url_for('login') }}">I already have an account <span>→</span></a></div>
+    <div class="trust-row"><div class="avatar-stack"><span>A</span><span>R</span><span>+</span></div><span>Private by design. Yours by default.</span></div>
+  </div>
+  <div class="hero-art" aria-label="Abstract glowing geometric artwork"><div class="orbit orbit-a"></div><div class="orbit orbit-b"></div><div class="orbit orbit-c"></div><div class="core-glow"><div class="core-letter">a</div></div><div class="art-tag tag-top">IDENTITY <b>01</b></div><div class="art-tag tag-bottom"><span class="status-dot"></span> YOUR SPACE IS READY</div></div>
+</section>
+{% endblock %}

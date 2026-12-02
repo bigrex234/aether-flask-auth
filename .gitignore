@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+env/
+
+# Secrets and local environment
+.env
+.env.*
+!.env.example
+
+# Local database (keeps user data out of Git)
+database.db
+database.db-shm
+database.db-wal
+
+# Editor / OS
+.vscode/
+.DS_Store
